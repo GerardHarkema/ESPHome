@@ -47,7 +47,7 @@ objects:
 
   - obj: "p1b49"  # gauge
     properties:
-      "val": '{{ states("sensor.p1_meter_vermogen") | float(0) }}'
+      "val": '{{ states("sensor.energy_grid_electricity_meter_energieverbruik_electricity_meter_energieproductie_net_power") | float(0) }}'
 
   - obj: "p1b52"  # label
     properties:
@@ -74,7 +74,7 @@ objects:
 
   - obj: "p2b3"  # label
     properties:
-      "text": '{{ states("sensor.p1_meter_vermogen_fase_1") | float(0) | round(0) | int }}W'
+      "text": '{{ states("sensor.electricity_meter_energieverbruik_fase_l1") | float(0) | round(0) | int }}W'
 
   - obj: "p2b4"  # arc
     properties:
@@ -83,7 +83,7 @@ objects:
 
   - obj: "p2b6"  # label
     properties:
-      "text": '{{ states("sensor.p1_meter_vermogen_fase_2") | float(0) | round(0) | int }}W'
+      "text": '{{ states("sensor.electricity_meter_energieverbruik_fase_l2") | float(0) | round(0) | int }}W'
 
   - obj: "p2b7"  # arc
     properties:
@@ -92,7 +92,7 @@ objects:
 
   - obj: "p2b9"  # label
     properties:
-      "text": '{{ states("sensor.p1_meter_vermogen_fase_3") | float(0) | round(0) | int }}W'
+      "text": '{{ states("sensor.electricity_meter_energieverbruik_fase_l3") | float(0) | round(0) | int }}W'
 
   - obj: "p2b10"  # arc
     properties:
@@ -101,7 +101,7 @@ objects:
 
   - obj: "p2b12"  # label
     properties:
-      "text": '{{ states("sensor.p1_meter_vermogen") | float(0) | round(0) | int }}W'
+      "text": '{{ states("sensor.energy_grid_electricity_meter_energieverbruik_electricity_meter_energieproductie_net_power") | float(0) | round(0) | int }}W'
 
   #####################################
   # Page 3 — Page 3
@@ -137,7 +137,7 @@ objects:
   #####################################
   - obj: "p4b2"  # label
     properties:
-      "text": '{% set s = states("sensor.meterkast_inverter_solar_enery_daily") %}{{ (s | float(0) | round(1)) if s not in [''unavailable'',''unknown''] else ''--'' }}kWh'
+      "text": '{% set s = states("sensor.meterkast_inverter_meterkast_inverter_solar_daily_retained") %}{{ (s | float(0) | round(1)) if s not in [''unavailable'',''unknown''] else ''--'' }}kWh'
 
   - obj: "p4b4"  # label
     properties:
@@ -184,7 +184,7 @@ objects:
 
   - obj: "p5b5"  # label
     properties:
-      "text": '{% set s = states("sensor.p1_meter_vermogen") %}{{ (s | float(0) | round(1)) if s not in [''unavailable'',''unknown''] else ''--'' }}W'
+      "text": '{% set s = states("sensor.energy_grid_electricity_meter_energieverbruik_electricity_meter_energieproductie_net_power") %}{{ (s | float(0) | round(1)) if s not in [''unavailable'',''unknown''] else ''--'' }}W'
 
   - obj: "p5b7"  # label
     properties:
@@ -207,7 +207,7 @@ objects:
   #####################################
   - obj: "p6b10"  # label
     properties:
-      "text": '{% set cond = states(''weather.knmi_thuis'') %}{% set icons = {''clear-night'': '''', ''cloudy'': '''', ''exceptional'': '''', ''fog'': '''', ''hail'': '''', ''lightning'': '''', ''lightning-rainy'': '''', ''partlycloudy'': '''', ''pouring'': '''', ''rainy'': '''', ''snowy'': '''', ''snowy-rainy'': '''', ''sunny'': '''', ''windy'': '''', ''windy-variant'': ''''} %}{{ icons.get(cond, icons[''cloudy'']) }}'
+      "text": '{% set cond = states(''weather.knmi_thuis'') %}{% set icons = {''clear-night'': '''', ''cloudy'': '''', ''exceptional'': '''', ''fog'': '''', ''hail'': '''', ''lightning'': '''', ''lightning-rainy'': '''', ''partlycloudy'': '''', ''partly-cloudy'': '''', ''pouring'': '''', ''rainy'': '''', ''snowy'': '''', ''snowy-rainy'': '''', ''sunny'': '''', ''windy'': '''', ''windy-variant'': ''''} %}{{ icons.get(cond, icons[''cloudy'']) }}'
 
   - obj: "p6b11"  # label
     properties:
@@ -244,7 +244,7 @@ objects:
 
   - obj: "p6b24"  # label
     properties:
-      "text": '{% set cond = states(''weather.knmi_thuis'') %}{% set icons = {''clear-night'': '''', ''cloudy'': '''', ''exceptional'': '''', ''fog'': '''', ''hail'': '''', ''lightning'': '''', ''lightning-rainy'': '''', ''partlycloudy'': '''', ''pouring'': '''', ''rainy'': '''', ''snowy'': '''', ''snowy-rainy'': '''', ''sunny'': '''', ''windy'': '''', ''windy-variant'': ''''} %}{{ icons.get(cond, icons[''cloudy'']) }}'
+      "text": '{% set cond = states(''weather.knmi_thuis'') %}{% set icons = {''clear-night'': '''', ''cloudy'': '''', ''exceptional'': '''', ''fog'': '''', ''hail'': '''', ''lightning'': '''', ''lightning-rainy'': '''', ''partlycloudy'': '''', ''partly-cloudy'': '''', ''pouring'': '''', ''rainy'': '''', ''snowy'': '''', ''snowy-rainy'': '''', ''sunny'': '''', ''windy'': '''', ''windy-variant'': ''''} %}{{ icons.get(cond, icons[''cloudy'']) }}'
 
   - obj: "p6b28"  # label
     properties:

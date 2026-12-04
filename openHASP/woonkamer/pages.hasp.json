@@ -347,7 +347,7 @@
           "line_count": 21,
           "page": 1,
           "haBinding": {
-            "displayEntityId": "sensor.p1_meter_vermogen",
+            "displayEntityId": "sensor.energy_grid_electricity_meter_energieverbruik_electricity_meter_energieproductie_net_power",
             "stateTemplate": "auto"
           },
           "text_font": 14
@@ -512,7 +512,7 @@
           "text_font": 30,
           "haBinding": {
             "propertyTemplates": {
-              "text": "{{ states(\"sensor.p1_meter_vermogen_fase_1\") | float(0) | round(0) | int }}W"
+              "text": "{{ states(\"sensor.electricity_meter_energieverbruik_fase_l1\") | float(0) | round(0) | int }}W"
             },
             "displayEntityId": "sensor.p1_meter_vermogen_fase_1",
             "stateTemplate": "auto"
@@ -574,7 +574,7 @@
           "text_font": 30,
           "haBinding": {
             "propertyTemplates": {
-              "text": "{{ states(\"sensor.p1_meter_vermogen_fase_2\") | float(0) | round(0) | int }}W"
+              "text": "{{ states(\"sensor.electricity_meter_energieverbruik_fase_l2\") | float(0) | round(0) | int }}W"
             },
             "displayEntityId": "sensor.p1_meter_vermogen_fase_2",
             "stateTemplate": "auto"
@@ -638,7 +638,7 @@
           "text_font": 30,
           "haBinding": {
             "propertyTemplates": {
-              "text": "{{ states(\"sensor.p1_meter_vermogen_fase_3\") | float(0) | round(0) | int }}W"
+              "text": "{{ states(\"sensor.electricity_meter_energieverbruik_fase_l3\") | float(0) | round(0) | int }}W"
             },
             "displayEntityId": "sensor.p1_meter_vermogen_fase_3",
             "stateTemplate": "auto"
@@ -700,9 +700,9 @@
           "text_font": 30,
           "haBinding": {
             "propertyTemplates": {
-              "text": "{{ states(\"sensor.p1_meter_vermogen\") | float(0) | round(0) | int }}W"
+              "text": "{{ states(\"sensor.energy_grid_electricity_meter_energieverbruik_electricity_meter_energieproductie_net_power\") | float(0) | round(0) | int }}W"
             },
-            "displayEntityId": "sensor.p1_meter_vermogen",
+            "displayEntityId": "sensor.energy_grid_electricity_meter_energieverbruik_electricity_meter_energieproductie_net_power",
             "stateTemplate": "auto"
           }
         }
@@ -781,7 +781,7 @@
           "align": "center",
           "text_color": "#67dc18",
           "page": 3,
-          "text_font": 100,
+          "text_font": 50,
           "haBinding": {
             "propertyTemplates": {
               "text": "{% set soc = states('sensor.marstek_venuse_3_0_state_of_charge') | float(0) %}{% if soc < 25 %}{% elif soc < 50 %}{% elif soc < 75 %}{% else %}{% endif %}",
@@ -899,7 +899,7 @@
             "displayEntityId": "sensor.meterkast_inverter_solar_enery_daily",
             "stateTemplate": "auto",
             "propertyTemplates": {
-              "text": "{% set s = states(\"sensor.meterkast_inverter_solar_enery_daily\") %}{{ (s | float(0) | round(1)) if s not in ['unavailable','unknown'] else '--' }}kWh"
+              "text": "{% set s = states(\"sensor.meterkast_inverter_meterkast_inverter_solar_daily_retained\") %}{{ (s | float(0) | round(1)) if s not in ['unavailable','unknown'] else '--' }}kWh"
             }
           },
           "parentid": 1
@@ -1364,7 +1364,7 @@
           "page": 5,
           "haBinding": {
             "propertyTemplates": {
-              "text": "{% set s = states(\"sensor.p1_meter_vermogen\") %}{{ (s | float(0) | round(1)) if s not in ['unavailable','unknown'] else '--' }}W"
+              "text": "{% set s = states(\"sensor.energy_grid_electricity_meter_energieverbruik_electricity_meter_energieproductie_net_power\") %}{{ (s | float(0) | round(1)) if s not in ['unavailable','unknown'] else '--' }}W"
             },
             "displayEntityId": "sensor.p1_meter_vermogen",
             "stateTemplate": "auto"
@@ -1559,12 +1559,12 @@
           "h": 110,
           "align": "center",
           "text_color": "#ffffff",
-          "text_font": 100,
-          "text": "",
+          "text_font": 50,
+          "text": "",
           "page": 6,
           "haBinding": {
             "propertyTemplates": {
-              "text": "{% set cond = states('weather.knmi_thuis') %}{% set icons = {'clear-night': '', 'cloudy': '', 'exceptional': '', 'fog': '', 'hail': '', 'lightning': '', 'lightning-rainy': '', 'partlycloudy': '', 'pouring': '', 'rainy': '', 'snowy': '', 'snowy-rainy': '', 'sunny': '', 'windy': '', 'windy-variant': ''} %}{{ icons.get(cond, icons['cloudy']) }}"
+              "text": "{% set cond = states('weather.knmi_thuis') %}{% set icons = {'clear-night': '', 'cloudy': '', 'exceptional': '', 'fog': '', 'hail': '', 'lightning': '', 'lightning-rainy': '', 'partlycloudy': '', 'partly-cloudy': '', 'pouring': '', 'rainy': '', 'snowy': '', 'snowy-rainy': '', 'sunny': '', 'windy': '', 'windy-variant': ''} %}{{ icons.get(cond, icons['cloudy']) }}"
             }
           }
         },
@@ -1741,12 +1741,12 @@
           "h": 55,
           "align": "center",
           "text_color": "#ffffff",
-          "text_font": 100,
-          "text": "",
+          "text_font": 50,
+          "text": "",
           "page": 6,
           "haBinding": {
             "propertyTemplates": {
-              "text": "{% set cond = states('weather.knmi_thuis') %}{% set icons = {'clear-night': '', 'cloudy': '', 'exceptional': '', 'fog': '', 'hail': '', 'lightning': '', 'lightning-rainy': '', 'partlycloudy': '', 'pouring': '', 'rainy': '', 'snowy': '', 'snowy-rainy': '', 'sunny': '', 'windy': '', 'windy-variant': ''} %}{{ icons.get(cond, icons['cloudy']) }}"
+              "text": "{% set cond = states('weather.knmi_thuis') %}{% set icons = {'clear-night': '', 'cloudy': '', 'exceptional': '', 'fog': '', 'hail': '', 'lightning': '', 'lightning-rainy': '', 'partlycloudy': '', 'partly-cloudy': '', 'pouring': '', 'rainy': '', 'snowy': '', 'snowy-rainy': '', 'sunny': '', 'windy': '', 'windy-variant': ''} %}{{ icons.get(cond, icons['cloudy']) }}"
             }
           }
         },

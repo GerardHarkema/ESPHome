@@ -415,8 +415,8 @@
           "page": 1,
           "haBinding": {
             "propertyTemplates": {
-              "text": "{{ states(\"sensor.p1_meter_vermogen\") | float(0) | round(0) | int }}W",
-              "text_color": "{{ 'red' if states('sensor.p1_meter_vermogen') | float(0) < 0 else 'blue' }}"
+              "text": "{{ (states(\"sensor.electricity_meter_p1_meter_vermogen\") | float(0) * 1000) | round(0) | int }}W",
+              "text_color": "{{ 'red' if (states('sensor.electricity_meter_p1_meter_vermogen') | float(0) * 1000) < 0 else 'blue' }}"
             }
           },
           "parentid": 49,
@@ -475,8 +475,8 @@
           "page": 2,
           "haBinding": {
             "propertyTemplates": {
-              "val": "{{ states(\"sensor.p1_meter_vermogen_fase_1\") | float(0) | abs }}",
-              "line_color10": "{{ 'red' if states('sensor.p1_meter_vermogen_fase_1') | float(0) >= 0 else 'blue' }}"
+              "val": "{{ ((states(\"sensor.electricity_meter_energieverbruik_fase_l1\") | float(0) - states(\"sensor.electricity_meter_energieproductie_fase_l1\") | float(0)) * 1000) | abs }}",
+              "line_color10": "{{ 'red' if ((states('sensor.electricity_meter_energieverbruik_fase_l1') | float(0) - states('sensor.electricity_meter_energieproductie_fase_l1') | float(0)) * 1000) >= 0 else 'blue' }}"
             },
             "displayEntityId": "sensor.p1_meter_vermogen_fase_1",
             "stateTemplate": "auto"
@@ -512,7 +512,7 @@
           "text_font": 30,
           "haBinding": {
             "propertyTemplates": {
-              "text": "{{ states(\"sensor.electricity_meter_energieverbruik_fase_l1\") | float(0) | round(0) | int }}W"
+              "text": "{{ ((states(\"sensor.electricity_meter_energieverbruik_fase_l1\") | float(0) - states(\"sensor.electricity_meter_energieproductie_fase_l1\") | float(0)) * 1000) | round(0) | int }}W"
             },
             "displayEntityId": "sensor.p1_meter_vermogen_fase_1",
             "stateTemplate": "auto"
@@ -538,8 +538,8 @@
             "displayEntityId": "sensor.p1_meter_vermogen_fase_2",
             "stateTemplate": "auto",
             "propertyTemplates": {
-              "val": "{{ states(\"sensor.p1_meter_vermogen_fase_2\") | float(0) | abs }}",
-              "line_color10": "{{ 'red' if states('sensor.p1_meter_vermogen_fase_2') | float(0) >= 0 else 'blue' }}"
+              "val": "{{ ((states(\"sensor.electricity_meter_energieverbruik_fase_l2\") | float(0) - states(\"sensor.electricity_meter_energieproductie_fase_l2\") | float(0)) * 1000) | abs }}",
+              "line_color10": "{{ 'red' if ((states('sensor.electricity_meter_energieverbruik_fase_l2') | float(0) - states('sensor.electricity_meter_energieproductie_fase_l2') | float(0)) * 1000) >= 0 else 'blue' }}"
             }
           },
           "mode": "normal",
@@ -574,7 +574,7 @@
           "text_font": 30,
           "haBinding": {
             "propertyTemplates": {
-              "text": "{{ states(\"sensor.electricity_meter_energieverbruik_fase_l2\") | float(0) | round(0) | int }}W"
+              "text": "{{ ((states(\"sensor.electricity_meter_energieverbruik_fase_l2\") | float(0) - states(\"sensor.electricity_meter_energieproductie_fase_l2\") | float(0)) * 1000) | round(0) | int }}W"
             },
             "displayEntityId": "sensor.p1_meter_vermogen_fase_2",
             "stateTemplate": "auto"
@@ -599,8 +599,8 @@
           "page": 2,
           "haBinding": {
             "propertyTemplates": {
-              "val": "{{ states(\"sensor.p1_meter_vermogen_fase_3\") | float(0) | abs }}",
-              "line_color10": "{{ 'red' if states('sensor.p1_meter_vermogen_fase_3') | float(0) >= 0 else 'blue' }}"
+              "val": "{{ ((states(\"sensor.electricity_meter_energieverbruik_fase_l3\") | float(0) - states(\"sensor.electricity_meter_energieproductie_fase_l3\") | float(0)) * 1000) | abs }}",
+              "line_color10": "{{ 'red' if ((states('sensor.electricity_meter_energieverbruik_fase_l3') | float(0) - states('sensor.electricity_meter_energieproductie_fase_l3') | float(0)) * 1000) >= 0 else 'blue' }}"
             },
             "displayEntityId": "sensor.p1_meter_vermogen_fase_3",
             "stateTemplate": "auto"
@@ -638,7 +638,7 @@
           "text_font": 30,
           "haBinding": {
             "propertyTemplates": {
-              "text": "{{ states(\"sensor.electricity_meter_energieverbruik_fase_l3\") | float(0) | round(0) | int }}W"
+              "text": "{{ ((states(\"sensor.electricity_meter_energieverbruik_fase_l3\") | float(0) - states(\"sensor.electricity_meter_energieproductie_fase_l3\") | float(0)) * 1000) | round(0) | int }}W"
             },
             "displayEntityId": "sensor.p1_meter_vermogen_fase_3",
             "stateTemplate": "auto"
@@ -663,8 +663,8 @@
           "page": 2,
           "haBinding": {
             "propertyTemplates": {
-              "val": "{{ states(\"sensor.p1_meter_vermogen\") | float(0) | abs }}",
-              "line_color10": "{{ 'red' if states('sensor.p1_meter_vermogen') | float(0) >= 0 else 'blue' }}"
+              "val": "{{ (states(\"sensor.electricity_meter_p1_meter_vermogen\") | float(0) * 1000) | abs }}",
+              "line_color10": "{{ 'red' if (states('sensor.electricity_meter_p1_meter_vermogen') | float(0) * 1000) >= 0 else 'blue' }}"
             },
             "displayEntityId": "sensor.p1_meter_vermogen",
             "stateTemplate": "auto"
@@ -946,7 +946,10 @@
           "page": 4,
           "haBinding": {
             "displayEntityId": "sensor.net_import_energy_daily",
-            "stateTemplate": "auto"
+            "stateTemplate": "auto",
+            "propertyTemplates": {
+              "text": "{% set s = states(\"sensor.net_import_energy_daily\") %}{{ (s | float(0) | round(1)) if s not in ['unavailable','unknown'] else '--' }}kWh"
+            }
           },
           "parentid": 3
         },
@@ -1344,7 +1347,10 @@
           "page": 5,
           "haBinding": {
             "displayEntityId": "sensor.net_import_energy_daily",
-            "stateTemplate": "auto"
+            "stateTemplate": "auto",
+            "propertyTemplates": {
+              "text": "{% set s = states(\"sensor.net_import_energy_daily\") %}{{ (s | float(0) | round(1)) if s not in ['unavailable','unknown'] else '--' }}kWh"
+            }
           },
           "parentid": 3
         },

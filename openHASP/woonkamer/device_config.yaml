@@ -56,8 +56,8 @@ objects:
 
   - obj: "p1b53"  # label
     properties:
-      "text": '{{ states("sensor.p1_meter_vermogen") | float(0) | round(0) | int }}W'
-      "text_color": '{{ ''red'' if states(''sensor.p1_meter_vermogen'') | float(0) < 0 else ''blue'' }}'
+      "text": '{{ (states("sensor.electricity_meter_p1_meter_vermogen") | float(0) * 1000) | round(0) | int }}W'
+      "text_color": '{{ ''red'' if (states(''sensor.electricity_meter_p1_meter_vermogen'') | float(0) * 1000) < 0 else ''blue'' }}'
 
   - obj: "p1b54"  # arc
     properties:
@@ -69,35 +69,35 @@ objects:
   #####################################
   - obj: "p2b1"  # arc
     properties:
-      "val": '{{ states("sensor.p1_meter_vermogen_fase_1") | float(0) | abs }}'
-      "line_color10": '{{ ''red'' if states(''sensor.p1_meter_vermogen_fase_1'') | float(0) >= 0 else ''blue'' }}'
+      "val": '{{ ((states("sensor.electricity_meter_energieverbruik_fase_l1") | float(0) - states("sensor.electricity_meter_energieproductie_fase_l1") | float(0)) * 1000) | abs }}'
+      "line_color10": '{{ ''red'' if ((states(''sensor.electricity_meter_energieverbruik_fase_l1'') | float(0) - states(''sensor.electricity_meter_energieproductie_fase_l1'') | float(0)) * 1000) >= 0 else ''blue'' }}'
 
   - obj: "p2b3"  # label
     properties:
-      "text": '{{ states("sensor.electricity_meter_energieverbruik_fase_l1") | float(0) | round(0) | int }}W'
+      "text": '{{ ((states("sensor.electricity_meter_energieverbruik_fase_l1") | float(0) - states("sensor.electricity_meter_energieproductie_fase_l1") | float(0)) * 1000) | round(0) | int }}W'
 
   - obj: "p2b4"  # arc
     properties:
-      "val": '{{ states("sensor.p1_meter_vermogen_fase_2") | float(0) | abs }}'
-      "line_color10": '{{ ''red'' if states(''sensor.p1_meter_vermogen_fase_2'') | float(0) >= 0 else ''blue'' }}'
+      "val": '{{ ((states("sensor.electricity_meter_energieverbruik_fase_l2") | float(0) - states("sensor.electricity_meter_energieproductie_fase_l2") | float(0)) * 1000) | abs }}'
+      "line_color10": '{{ ''red'' if ((states(''sensor.electricity_meter_energieverbruik_fase_l2'') | float(0) - states(''sensor.electricity_meter_energieproductie_fase_l2'') | float(0)) * 1000) >= 0 else ''blue'' }}'
 
   - obj: "p2b6"  # label
     properties:
-      "text": '{{ states("sensor.electricity_meter_energieverbruik_fase_l2") | float(0) | round(0) | int }}W'
+      "text": '{{ ((states("sensor.electricity_meter_energieverbruik_fase_l2") | float(0) - states("sensor.electricity_meter_energieproductie_fase_l2") | float(0)) * 1000) | round(0) | int }}W'
 
   - obj: "p2b7"  # arc
     properties:
-      "val": '{{ states("sensor.p1_meter_vermogen_fase_3") | float(0) | abs }}'
-      "line_color10": '{{ ''red'' if states(''sensor.p1_meter_vermogen_fase_3'') | float(0) >= 0 else ''blue'' }}'
+      "val": '{{ ((states("sensor.electricity_meter_energieverbruik_fase_l3") | float(0) - states("sensor.electricity_meter_energieproductie_fase_l3") | float(0)) * 1000) | abs }}'
+      "line_color10": '{{ ''red'' if ((states(''sensor.electricity_meter_energieverbruik_fase_l3'') | float(0) - states(''sensor.electricity_meter_energieproductie_fase_l3'') | float(0)) * 1000) >= 0 else ''blue'' }}'
 
   - obj: "p2b9"  # label
     properties:
-      "text": '{{ states("sensor.electricity_meter_energieverbruik_fase_l3") | float(0) | round(0) | int }}W'
+      "text": '{{ ((states("sensor.electricity_meter_energieverbruik_fase_l3") | float(0) - states("sensor.electricity_meter_energieproductie_fase_l3") | float(0)) * 1000) | round(0) | int }}W'
 
   - obj: "p2b10"  # arc
     properties:
-      "val": '{{ states("sensor.p1_meter_vermogen") | float(0) | abs }}'
-      "line_color10": '{{ ''red'' if states(''sensor.p1_meter_vermogen'') | float(0) >= 0 else ''blue'' }}'
+      "val": '{{ (states("sensor.electricity_meter_p1_meter_vermogen") | float(0) * 1000) | abs }}'
+      "line_color10": '{{ ''red'' if (states(''sensor.electricity_meter_p1_meter_vermogen'') | float(0) * 1000) >= 0 else ''blue'' }}'
 
   - obj: "p2b12"  # label
     properties:
@@ -141,7 +141,7 @@ objects:
 
   - obj: "p4b4"  # label
     properties:
-      "text": '{{ states("sensor.net_import_energy_daily") }}'
+      "text": '{% set s = states("sensor.net_import_energy_daily") %}{{ (s | float(0) | round(1)) if s not in [''unavailable'',''unknown''] else ''--'' }}kWh'
 
   - obj: "p4b5"  # label
     properties:
@@ -180,7 +180,7 @@ objects:
 
   - obj: "p5b4"  # label
     properties:
-      "text": '{{ states("sensor.net_import_energy_daily") }}'
+      "text": '{% set s = states("sensor.net_import_energy_daily") %}{{ (s | float(0) | round(1)) if s not in [''unavailable'',''unknown''] else ''--'' }}kWh'
 
   - obj: "p5b5"  # label
     properties:

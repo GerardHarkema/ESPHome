@@ -42,7 +42,7 @@ device. Without a correct, OS-appropriate absolute path here, icons render as em
 
 | OS | Path |
 | --- | --- |
-| Windows | `c:/Users/gerar/SynologyDrive/ESPHome/openHASP/fonts/openhasp-icons.ttf` |
+| Windows | `d:/ESPHome/openHASP/fonts/openhasp-icons.ttf` |
 | Linux | `/home/gerard/ESPHome/openHASP/fonts/openhasp-icons.ttf` |
 
 If `fonts/openhasp-icons.ttf` is missing or out of date (e.g. after updating

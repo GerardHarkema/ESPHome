@@ -3,5 +3,5 @@
 // currently active. On the other OS, copy settings.linux.json (or settings.windows.json)
 // over this file. See settings.windows.json / settings.linux.json for the per-OS values.
 {
-    "openhasp.editor.iconFont": "c:/Users/gerar/SynologyDrive/ESPHome/openHASP/fonts/openhasp-icons.ttf"
+    "openhasp.editor.iconFont": "d:/ESPHome/openHASP/fonts/openhasp-icons.ttf"
 }

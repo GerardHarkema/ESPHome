@@ -303,10 +303,10 @@
           "text_font": 18,
           "page": 1,
           "haBinding": {
-            "displayEntityId": "sensor.marstek_grid_energy_import_daily",
+            "displayEntityId": "sensor.marstek_venus_1_total_daily_charging_energy",
             "stateTemplate": "auto",
             "propertyTemplates": {
-              "text": "{% set s = states(\"sensor.marstek_grid_energy_import_daily\") %}{{ (s | float(0) | round(1)) if s not in ['unavailable','unknown'] else '--' }}kWh"
+              "text": "{% set s = states(\"sensor.marstek_venus_1_total_daily_charging_energy\") %}{{ (s | float(0) | round(1)) if s not in ['unavailable','unknown'] else '--' }}kWh"
             }
           }
         },
@@ -325,10 +325,10 @@
           "text_font": 14,
           "page": 1,
           "haBinding": {
-            "displayEntityId": "sensor.marstek_grid_energy_export_daily",
+            "displayEntityId": "sensor.marstek_venus_1_total_daily_discharging_energy",
             "stateTemplate": "auto",
             "propertyTemplates": {
-              "text": "{% set s = states(\"sensor.marstek_grid_energy_export_daily\") %}{{ (s | float(0) | round(1)) if s not in ['unavailable','unknown'] else '--' }}kWh"
+              "text": "{% set s = states(\"sensor.marstek_venus_1_total_daily_discharging_energy\") %}{{ (s | float(0) | round(1)) if s not in ['unavailable','unknown'] else '--' }}kWh"
             }
           }
         },
@@ -725,7 +725,7 @@
           "page": 3,
           "haBinding": {
             "propertyTemplates": {
-              "text": "{% set s = states(\"sensor.marstek_venuse_3_0_state_of_charge\") %}{{ s if s not in ['unavailable','unknown'] else '--' }}%"
+              "text": "{% set s = states(\"sensor.marstek_venus_1_battery_soc\") %}{{ s if s not in ['unavailable','unknown'] else '--' }}%"
             }
           },
           "text_font": 25,
@@ -746,7 +746,7 @@
           "line_count": 21,
           "page": 3,
           "haBinding": {
-            "displayEntityId": "sensor.marstek_venuse_3_0_grid_power",
+            "displayEntityId": "sensor.marstek_venus_1_ac_power",
             "stateTemplate": "auto"
           },
           "text_font": 14
@@ -766,7 +766,7 @@
           "text_font": 25,
           "haBinding": {
             "propertyTemplates": {
-              "text": "{% set s = states(\"sensor.marstek_venuse_3_0_grid_power\") %}{{ (s | float(0) | round(0) | int) if s not in ['unavailable','unknown'] else '--' }}W"
+              "text": "{% set s = states(\"sensor.marstek_venus_1_ac_power\") %}{{ (s | float(0) | round(0) | int) if s not in ['unavailable','unknown'] else '--' }}W"
             }
           }
         },
@@ -784,8 +784,8 @@
           "text_font": 50,
           "haBinding": {
             "propertyTemplates": {
-              "text": "{% set soc = states('sensor.marstek_venuse_3_0_state_of_charge') | float(0) %}{% if soc < 25 %}{% elif soc < 50 %}{% elif soc < 75 %}{% else %}{% endif %}",
-              "text_color": "{% set soc = states('sensor.marstek_venuse_3_0_state_of_charge') | float(0) %}{% if soc < 20 %}red{% elif soc < 40 %}orange{% elif soc < 60 %}yellow{% else %}#67dc18{% endif %}"
+              "text": "{% set soc = states('sensor.marstek_venus_1_battery_soc') | float(0) %}{% if soc < 25 %}{% elif soc < 50 %}{% elif soc < 75 %}{% else %}{% endif %}",
+              "text_color": "{% set soc = states('sensor.marstek_venus_1_battery_soc') | float(0) %}{% if soc < 20 %}red{% elif soc < 40 %}orange{% elif soc < 60 %}yellow{% else %}#67dc18{% endif %}"
             }
           }
         },
@@ -821,10 +821,10 @@
           "id": 8,
           "page": 3,
           "haBinding": {
-            "displayEntityId": "sensor.marstek_venuse_3_0_state_of_charge",
+            "displayEntityId": "sensor.marstek_venus_1_battery_soc",
             "stateTemplate": "auto",
             "propertyTemplates": {
-              "val": "{{ states(\"sensor.marstek_venuse_3_0_state_of_charge\") | float(0) | abs }}"
+              "val": "{{ states(\"sensor.marstek_venus_1_battery_soc\") | float(0) | abs }}"
             }
           }
         },
@@ -842,8 +842,8 @@
           "text_font": 40,
           "haBinding": {
             "propertyTemplates": {
-              "text": "{% set soc = states('sensor.marstek_venuse_3_0_state_of_charge') | float(0) %}{% if soc < 25 %}{% elif soc < 50 %}{% elif soc < 75 %}{% else %}{% endif %}",
-              "text_color": "{% set soc = states('sensor.marstek_venuse_3_0_state_of_charge') | float(0) %}{% if soc < 20 %}red{% elif soc < 40 %}orange{% elif soc < 60 %}yellow{% else %}#67dc18{% endif %}"
+              "text": "{% set soc = states('sensor.marstek_venus_1_battery_soc') | float(0) %}{% if soc < 25 %}{% elif soc < 50 %}{% elif soc < 75 %}{% else %}{% endif %}",
+              "text_color": "{% set soc = states('sensor.marstek_venus_1_battery_soc') | float(0) %}{% if soc < 20 %}red{% elif soc < 40 %}orange{% elif soc < 60 %}yellow{% else %}#67dc18{% endif %}"
             }
           },
           "parentid": 8
@@ -1067,10 +1067,10 @@
           "text_font": 24,
           "page": 4,
           "haBinding": {
-            "displayEntityId": "sensor.marstek_grid_energy_import_daily",
+            "displayEntityId": "sensor.marstek_venus_1_total_daily_charging_energy",
             "stateTemplate": "auto",
             "propertyTemplates": {
-              "text": "{% set s = states(\"sensor.marstek_grid_energy_import_daily\") %}{{ (s | float(0) | round(1)) if s not in ['unavailable','unknown'] else '--' }}kWh"
+              "text": "{% set s = states(\"sensor.marstek_venus_1_total_daily_charging_energy\") %}{{ (s | float(0) | round(1)) if s not in ['unavailable','unknown'] else '--' }}kWh"
             }
           },
           "parentid": 8
@@ -1090,10 +1090,10 @@
           "text_font": 24,
           "page": 4,
           "haBinding": {
-            "displayEntityId": "sensor.marstek_grid_energy_export_daily",
+            "displayEntityId": "sensor.marstek_venus_1_total_daily_discharging_energy",
             "stateTemplate": "auto",
             "propertyTemplates": {
-              "text": "{% set s = states(\"sensor.marstek_grid_energy_export_daily\") %}{{ (s | float(0) | round(1)) if s not in ['unavailable','unknown'] else '--' }}kWh"
+              "text": "{% set s = states(\"sensor.marstek_venus_1_total_daily_discharging_energy\") %}{{ (s | float(0) | round(1)) if s not in ['unavailable','unknown'] else '--' }}kWh"
             }
           },
           "parentid": 8
@@ -1469,9 +1469,9 @@
           "page": 5,
           "haBinding": {
             "propertyTemplates": {
-              "text": "{% set s = states(\"sensor.marstek_venuse_3_0_grid_power\") %}{{ (s | float(0) | round(1)) if s not in ['unavailable','unknown'] else '--' }}W"
+              "text": "{% set s = states(\"sensor.marstek_venus_1_ac_power\") %}{{ (s | float(0) | round(1)) if s not in ['unavailable','unknown'] else '--' }}W"
             },
-            "displayEntityId": "sensor.marstek_venuse_3_0_grid_power",
+            "displayEntityId": "sensor.marstek_venus_1_ac_power",
             "stateTemplate": "auto"
           },
           "parentid": 8
